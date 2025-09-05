@@ -1,0 +1,43 @@
+class Superhero:
+    def __init__(self, name, alias, power_level):
+        self.name = name
+        self.alias = alias
+        self._power_level = power_level  # Encapsulated attribute
+
+    def reveal_identity(self):
+        return f"{self.alias} is actually {self.name}!"
+
+    def get_power_level(self):
+        return self._power_level
+
+    def boost_power(self, amount):
+        self._power_level += amount
+        print(f"{self.alias}'s power level increased to {self._power_level}!")
+
+    def attack(self):
+        return f"{self.alias} attacks with base power!"
+
+class FlyingHero(Superhero):
+    def __init__(self, name, alias, power_level, flight_speed):
+        super().__init__(name, alias, power_level)
+        self.flight_speed = flight_speed
+
+    def fly(self):
+        return f"{self.alias} soars through the sky at {self.flight_speed} km/h!"
+
+    def attack(self):
+        return f"{self.alias} dive-bombs the enemy with aerial precision!"
+
+class TechHero(Superhero):
+    def __init__(self, name, alias, power_level, gadgets):
+        super().__init__(name, alias, power_level)
+        self.gadgets = gadgets
+
+    def use_gadget(self, gadget_name):
+        if gadget_name in self.gadgets:
+            return f"{self.alias} uses the {gadget_name}!"
+        else:
+            return f"{gadget_name} not found in {self.alias}'s arsenal."
+
+    def attack(self):
+        return f"{self.alias} launches a tech-powered assault!"
